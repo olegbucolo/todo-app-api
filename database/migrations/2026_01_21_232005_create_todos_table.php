@@ -12,8 +12,12 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('todos', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
+            $table->id(); // unique identifier
+            $table->string('content'); // todo text
+            $table->boolean('completed')->default(false); // done or not
+            $table->bigInteger('date')->nullable(); // timestamp
+            $table->tinyInteger('difficulty')->default(1); // difficulty 1-3
+            $table->timestamps(); // created_at + updated_at
         });
     }
 

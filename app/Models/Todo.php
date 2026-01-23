@@ -6,5 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class Todo extends Model
 {
-    //
+    protected $fillable = [
+        'content',
+        'completed',
+        'date',
+        'difficulty',
+    ];
 }
